@@ -1,0 +1,87 @@
+package org.qbicc.binfile.elf;
+
+import java.util.List;
+
+/**
+ * ELF relocation types for the AArch64 (ARM 64-bit) architecture.
+ */
+public enum ElfAarch64RelocationType implements ElfRelocationType {
+    R_AARCH64_NONE(0),
+    R_AARCH64_ABS64(257),
+    R_AARCH64_ABS32(258),
+    R_AARCH64_ABS16(259),
+    R_AARCH64_PREL64(260),
+    R_AARCH64_PREL32(261),
+    R_AARCH64_PREL16(262),
+    R_AARCH64_MOVW_UABS_G0(263),
+    R_AARCH64_MOVW_UABS_G0_NC(264),
+    R_AARCH64_MOVW_UABS_G1(265),
+    R_AARCH64_MOVW_UABS_G1_NC(266),
+    R_AARCH64_MOVW_UABS_G2(267),
+    R_AARCH64_MOVW_UABS_G2_NC(268),
+    R_AARCH64_MOVW_UABS_G3(269),
+    R_AARCH64_MOVW_SABS_G0(270),
+    R_AARCH64_MOVW_SABS_G1(271),
+    R_AARCH64_MOVW_SABS_G2(272),
+    R_AARCH64_LD_PREL_LO19(273),
+    R_AARCH64_ADR_PREL_LO21(274),
+    R_AARCH64_ADR_PREL_PG_HI21(275),
+    R_AARCH64_ADR_PREL_PG_HI21_NC(276),
+    R_AARCH64_ADD_ABS_LO12_NC(277),
+    R_AARCH64_LDST8_ABS_LO12_NC(278),
+    R_AARCH64_TSTBR14(279),
+    R_AARCH64_CONDBR19(280),
+    R_AARCH64_JUMP26(282),
+    R_AARCH64_CALL26(283),
+    R_AARCH64_LDST16_ABS_LO12_NC(284),
+    R_AARCH64_LDST32_ABS_LO12_NC(285),
+    R_AARCH64_LDST64_ABS_LO12_NC(286),
+    R_AARCH64_LDST128_ABS_LO12_NC(299),
+    R_AARCH64_GOT_LD_PREL19(309),
+    R_AARCH64_ADR_GOT_PAGE(311),
+    R_AARCH64_LD64_GOT_LO12_NC(312),
+    R_AARCH64_TLSGD_ADR_PAGE21(513),
+    R_AARCH64_TLSGD_ADD_LO12_NC(514),
+    R_AARCH64_TLSIE_MOVW_GOTTPREL_G1(539),
+    R_AARCH64_TLSIE_MOVW_GOTTPREL_G0_NC(540),
+    R_AARCH64_TLSIE_ADR_GOTTPREL_PAGE21(541),
+    R_AARCH64_TLSIE_LD64_GOTTPREL_LO12_NC(542),
+    R_AARCH64_TLSIE_LD_GOTTPREL_PREL19(543),
+    R_AARCH64_TLSLE_MOVW_TPREL_G2(544),
+    R_AARCH64_TLSLE_MOVW_TPREL_G1(545),
+    R_AARCH64_TLSLE_MOVW_TPREL_G1_NC(546),
+    R_AARCH64_TLSLE_MOVW_TPREL_G0(547),
+    R_AARCH64_TLSLE_MOVW_TPREL_G0_NC(548),
+    R_AARCH64_TLSLE_ADD_TPREL_HI12(549),
+    R_AARCH64_TLSLE_ADD_TPREL_LO12(550),
+    R_AARCH64_TLSLE_ADD_TPREL_LO12_NC(551),
+    R_AARCH64_COPY(1024),
+    R_AARCH64_GLOB_DAT(1025),
+    R_AARCH64_JUMP_SLOT(1026),
+    R_AARCH64_RELATIVE(1027),
+    R_AARCH64_TLS_DTPMOD64(1028),
+    R_AARCH64_TLS_DTPREL64(1029),
+    R_AARCH64_TLS_TPREL64(1030),
+    R_AARCH64_TLSDESC(1031),
+    R_AARCH64_IRELATIVE(1032),
+    ;
+
+    /** An immutable list of all values of this enum type. */
+    public static final List<ElfAarch64RelocationType> values = List.of(values());
+
+    private final int code;
+
+    ElfAarch64RelocationType(int code) {
+        this.code = code;
+    }
+
+    @Override
+    public int code() {
+        return code;
+    }
+
+    /** {@return the raw numeric value of this relocation type} */
+    public int rawValue() {
+        return code;
+    }
+}
